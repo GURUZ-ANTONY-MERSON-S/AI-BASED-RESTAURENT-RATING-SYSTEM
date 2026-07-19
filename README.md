@@ -121,7 +121,7 @@ The project uses the **Zomato Restaurant Dataset**, which contains restaurant in
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/Restaurant-Rating-Prediction.git
+git clone https://github.com/GURUZ-ANTONY-MERSON-S/Restaurant-Rating-Prediction.git
 ```
 
 Navigate to the project folder:
