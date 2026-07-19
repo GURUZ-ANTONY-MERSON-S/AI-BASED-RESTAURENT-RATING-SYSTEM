@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Rating Prediction - Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="login-container">
+
+    <h1>Restaurant Rating Prediction</h1>
+    <p>Login to continue</p>
+
+    <form action="/login" method="POST" onsubmit="return validateLogin()">
+
+        <div class="input-group">
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter Username"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter Password"
+                required>
+                <input type="checkbox" onclick="togglePassword()"> Show Password
+        </div>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Rating Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <h1>🍽 Restaurant Rating Prediction</h1>
+    <p>Enter Restaurant Details</p>
+
+    <form action="/predict" method="POST" onsubmit="return validatePrediction()">
+
+        <!-- Country Code -->
+
+        <div class="input-group">
+
+            <label>Country Code</label>
+
+            <input
+                type="number"
+                name="country"
+                placeholder="Example: 1"
+                required>
+
+        </div>
+
+        <!-- City -->
+
+        <div class="input-group">
+
+            <label>City</label>
+
+            <select name="city" required>
+
+                {% for city in cities %}
+
+                <option value="{{ city }}">{{ city }}</option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <!-- Cuisine -->
+
+        <div class="input-group">
+
+            <label>Cuisine</label>
+
+            <select name="cuisine" required>
+
+                {% for cuisine in cuisines %}
+
+                <option value="{{ cuisine }}">{{ cuisine }}</option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <!-- Average Cost -->
+
+        <div class="input-group">
+
+            <label>Average Cost for Two</label>
+
+            <input
+                type="number"
+                name="cost"
+                placeholder="Example: 700"
+                required>
+
+        </div>
+
+        <!-- Table Booking -->
+
+        <div class="input-group">
+
+            <label>Has Table Booking</label>
+
+            <select name="booking">
+
+                <option value="Yes">Yes</option>
+
+                <option value="No">No</option>
+
+            </select>
+
+        </div>
+
+        <!-- Online Delivery -->
+
+        <div class="input-group">
+
+            <label>Has Online Delivery</label>
+
+            <select name="delivery">
+
+                <option value="Yes">Yes</option>
+
+                <option value="No">No</option>
+
+            </select>
+
+        </div>
+
+        <!-- Delivering -->
+
+        <div class="input-group">
+
+            <label>Is Delivering Now</label>
+
+            <select name="delivering">
+
+                <option value="Yes">Yes</option>
+
+                <option value="No">No</option>
+
+            </select>
+
+        </div>
+
+        <!-- Price Range -->
+
+        <div class="input-group">
+
+            <label>Price Range</label>
+
+            <select name="price">
+
+                <option value="1">1</option>
+
+                <option value="2">2</option>
+
+                <option value="3">3</option>
+
+                <option value="4">4</option>
+
+            </select>
+
+        </div>
+
+        <!-- Votes -->
+
+        <div class="input-group">
+
+            <label>Votes</label>
+
+            <input
+                type="number"
+                name="votes"
+                placeholder="Example: 250"
+                required>
+
+        </div>
+
+        <button type="submit">
+
+            Predict Rating
+
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+
+        <h2>⭐ Predicted Rating</h2>
+
+        <h1>{{ prediction }} / 5</h1>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
